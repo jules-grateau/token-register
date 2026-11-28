@@ -348,6 +348,7 @@
       "SELF_PASSWORD_RESET": "Your password is changed from Settings › “Password”",
       "LAST_ACTIVE_ADMIN": "At least one active administrator must remain",
       "ACCOUNT_DISABLED": "This account is disabled: reactivate it first",
+      "ROLE_CHANGE_ACCOUNT_DISABLED": "The role of a disabled account cannot be changed: reactivate it first",
       "generic": "The action could not be saved. Try again."
     }
   }

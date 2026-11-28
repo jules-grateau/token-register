@@ -21,8 +21,8 @@ interface AccountCardProps {
 /**
  * One account of "Comptes" (answer 7 a): name, role written below, "Vous" and "Désactivé"
  * badges. Actions are visible buttons, each naming the account for screen readers. An action
- * that does not apply is not rendered (no dead button). A disabled account offers no reset
- * (answer 13 b): it is reactivated first.
+ * that does not apply is not rendered (no dead button). A disabled account offers only
+ * "Réactiver" (answer 13 b, D-064): neither reset nor role until it is reactivated.
  */
 export const AccountCard: React.FC<AccountCardProps> = ({
   account,
@@ -36,7 +36,7 @@ export const AccountCard: React.FC<AccountCardProps> = ({
 }) => {
   const { t } = useTranslation();
   const name = account.username;
-  const canChangeRole = !isSelf && !isLastAdmin;
+  const canChangeRole = !isSelf && !isLastAdmin && account.active;
   const canReset = !isSelf && account.active;
   const canDeactivate = !isSelf && !isLastAdmin && account.active;
   const canReactivate = !account.active;

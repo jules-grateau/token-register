@@ -147,6 +147,8 @@ for currency in TOKEN EUR; do
   expect_code "$tag : la désactivation ferme ses sessions" "$(qa_status "$port" GET /auth/me '' "$jar_c")" 401
   out=$(QA_P="$(gen)" qa_send "$port" POST "/users/$cashier_id/reset-password" '({ password: process.env.QA_P })')
   expect_code "$tag : réinitialiser un compte désactivé → 409" "$out" 409 ACCOUNT_DISABLED
+  out=$(qa_status "$port" PATCH "/users/$cashier_id" '{"role":"manager"}')
+  expect_code "$tag : changer le rôle d'un compte désactivé → 409" "$out" 409 ROLE_CHANGE_ACCOUNT_DISABLED
   qa_expect "$tag : compte désactivé, connexion refusée" "$(login_as "$port" "$cashier" "$pass_c3" "$jar_c")" 401
   expect_code "$tag : réactivation → 200" "$(qa_status "$port" PATCH "/users/$cashier_id" '{"active":true}')" 200
   qa_expect "$tag : réactivé, il garde son mot de passe" "$(login_as "$port" "$cashier" "$pass_c3" "$jar_c")" 200

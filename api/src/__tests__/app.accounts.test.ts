@@ -288,6 +288,28 @@ describe('accounts: role and state', () => {
     await expect(login(account.username, account.password)).resolves.toMatch(/^cc_session=/);
   });
 
+  it('refuses to change the role of a disabled account, even when reactivating it (409)', async () => {
+    const account = await createAccount('cashier');
+    await api('PATCH', `/users/${account.id}`, { active: false });
+    for (const body of [{ role: 'manager' }, { role: 'manager', active: true }]) {
+      const reply = await api('PATCH', `/users/${account.id}`, body);
+      expect(reply.status).toBe(409);
+      expect(reply.body).toMatchObject({ code: 'ROLE_CHANGE_ACCOUNT_DISABLED' });
+    }
+    const row = await withDb((db) =>
+      db.get<{ role: string; active: number }>('SELECT role, active FROM users WHERE id = ?', [
+        account.id,
+      ])
+    );
+    expect(row).toEqual({ role: 'cashier', active: 0 });
+
+    const same = await api('PATCH', `/users/${account.id}`, { role: 'cashier', active: true });
+    expect(same.status).toBe(200);
+    expect(same.body).toMatchObject({ role: 'cashier', active: true });
+    const promoted = await api('PATCH', `/users/${account.id}`, { role: 'manager' });
+    expect(promoted.body).toMatchObject({ role: 'manager', active: true });
+  });
+
   it('refuses an unknown role, a non-boolean state, an empty body and an unknown id', async () => {
     const account = await createAccount('cashier');
     expect((await api('PATCH', `/users/${account.id}`, { role: 'owner' })).body).toMatchObject({

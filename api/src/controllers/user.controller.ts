@@ -19,7 +19,8 @@ const bodyOf = (req: Request): Body =>
  * routes hold passwords: they are never logged, and no answer holds a password nor a hash.
  * - GET   /users                    : UserAccountType[] (active first, then by username)
  * - POST  /users                    : { username, password, role } -> 201 (temporary password)
- * - PATCH /users/:id                : { role?, active? } (409 SELF_ACCOUNT_CHANGE, LAST_ACTIVE_ADMIN)
+ * - PATCH /users/:id                : { role?, active? } (409 SELF_ACCOUNT_CHANGE, LAST_ACTIVE_ADMIN,
+ *                                     ROLE_CHANGE_ACCOUNT_DISABLED)
  * - POST  /users/:id/reset-password : { password } (409 SELF_PASSWORD_RESET, ACCOUNT_DISABLED)
  */
 export class UserController {

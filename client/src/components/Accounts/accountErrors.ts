@@ -10,6 +10,7 @@ const KNOWN_CODES = [
   'SELF_PASSWORD_RESET',
   'LAST_ACTIVE_ADMIN',
   'ACCOUNT_DISABLED',
+  'ROLE_CHANGE_ACCOUNT_DISABLED',
 ] as const;
 
 /** Translated message of a refused account action; the API text, or a generic one, otherwise. */

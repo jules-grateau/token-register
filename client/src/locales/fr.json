@@ -348,6 +348,7 @@
       "SELF_PASSWORD_RESET": "Votre mot de passe se change depuis Réglages › « Mot de passe »",
       "LAST_ACTIVE_ADMIN": "Il doit rester au moins un administrateur actif",
       "ACCOUNT_DISABLED": "Ce compte est désactivé : réactivez-le d'abord",
+      "ROLE_CHANGE_ACCOUNT_DISABLED": "Le rôle d'un compte désactivé ne peut pas être changé : réactivez-le d'abord",
       "generic": "L'action n'a pas pu être enregistrée. Réessayez."
     }
   }

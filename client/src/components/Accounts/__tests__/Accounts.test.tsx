@@ -68,12 +68,14 @@ describe('AccountsModal (D-064)', () => {
     expect(within(self).getByText('accounts.self_help')).toBeInTheDocument();
   });
 
-  it('offers no reset nor deactivation on a disabled account, reactivated in one touch (13 b)', () => {
+  it('offers only "Réactiver" on a disabled account, reactivated in one touch (13 b)', () => {
     render(<AccountsModal isOpen onClose={jest.fn()} />);
     const off = cardOf('parti');
     expect(within(off).getByText('accounts.disabled')).toBeInTheDocument();
     expect(within(off).queryByRole('button', { name: /reset_password/ })).toBeNull();
     expect(within(off).queryByRole('button', { name: /aria.deactivate/ })).toBeNull();
+    expect(within(off).queryByRole('button', { name: /change_role/ })).toBeNull();
+    expect(within(off).getAllByRole('button')).toHaveLength(1);
     mockUpdate.mockReturnValue(ok());
     fireEvent.click(within(off).getByRole('button', { name: 'accounts.aria.reactivate:parti' }));
     expect(mockUpdate).toHaveBeenCalledWith({ id: 4, active: true });

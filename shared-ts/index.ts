@@ -99,6 +99,8 @@ export type OrderType = {
  * - SELF_PASSWORD_RESET: an admin cannot reset their own password from the accounts (409).
  * - LAST_ACTIVE_ADMIN: the change would leave no active admin (409).
  * - ACCOUNT_DISABLED: the password of a disabled account cannot be reset (409).
+ * - ROLE_CHANGE_ACCOUNT_DISABLED: the role of a disabled account cannot be changed, even in the
+ *   request that reactivates it (409).
  * - WRONG_PASSWORD: the current password given to POST /auth/password is wrong (400).
  * - SAME_PASSWORD: the new password is the current (or temporary) one (400).
  */
@@ -122,6 +124,7 @@ export type ApiErrorCode =
   | 'SELF_PASSWORD_RESET'
   | 'LAST_ACTIVE_ADMIN'
   | 'ACCOUNT_DISABLED'
+  | 'ROLE_CHANGE_ACCOUNT_DISABLED'
   | 'WRONG_PASSWORD'
   | 'SAME_PASSWORD';
 

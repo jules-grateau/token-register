@@ -122,8 +122,11 @@ export class UserService {
 
   /**
    * Role and / or state. Checks, in this order: own account (SELF_ACCOUNT_CHANGE, D-063 point
-   * 12), then last active admin (LAST_ACTIVE_ADMIN, answer 8 a). A deactivation closes every
-   * session of the account (answer 6 a); a reactivation keeps its password.
+   * 12), then role of a disabled account (ROLE_CHANGE_ACCOUNT_DISABLED, D-064: reactivate it
+   * first; judged on the stored state, so a request that reactivates and changes the role at
+   * once is refused whole), then last active admin (LAST_ACTIVE_ADMIN, answer 8 a). A
+   * deactivation closes every session of the account (answer 6 a); a reactivation keeps its
+   * password.
    */
   async update(
     actorId: number,
@@ -150,6 +153,12 @@ export class UserService {
         throw new ConflictError(
           'You cannot deactivate nor change the role of your own account.',
           'SELF_ACCOUNT_CHANGE'
+        );
+      }
+      if (row.active !== 1 && roleChanges) {
+        throw new ConflictError(
+          'The role of a disabled account cannot be changed: reactivate it first.',
+          'ROLE_CHANGE_ACCOUNT_DISABLED'
         );
       }
       const losesAdmin = row.role === 'admin' && row.active === 1 && (role !== 'admin' || !active);
